@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melhores do Ano 2026 do GRUPO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10202b;--card:#182d3b;--ink:#f2f0ea;--mute:#a9bcc8;--red:#d92b1a;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);padding:40px 20px 34px;text-align:center}
+h1{font:400 clamp(40px,9vw,72px)/1 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px}
+header p{margin:10px auto 0;max-width:560px;font-weight:700}
+nav{display:flex;justify-content:center;gap:8px;padding:16px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid #ffffff14}
+nav a{color:var(--ink);text-decoration:none;font-weight:800;padding:10px 20px;border-radius:99px;min-height:44px}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+.q{background:var(--card);border-radius:18px;padding:22px 18px;margin:0 0 18px}
+.q h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 14px;letter-spacing:.3px}
+.q h2 small{display:block;font:700 14px "Nunito Sans",sans-serif;color:var(--mute);margin-top:4px;letter-spacing:0}
+label.op{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;cursor:pointer;border:2px solid transparent}
+label.op:hover{background:#ffffff0d}
+label.op:has(input:checked){border-color:var(--gold);background:#f2c14e1a}
+label.op input{accent-color:var(--gold);width:20px;height:20px;margin:2px 0 0;flex:none}
+.op b{display:block;overflow-wrap:anywhere}.op span{color:var(--mute);font-size:15px}
+select,button{font:inherit;font-size:16px}
+select{width:100%;padding:12px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700;min-height:48px}
+button{background:var(--gold);color:var(--bg);border:0;border-radius:14px;padding:16px;font-weight:800;width:100%;min-height:52px;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{text-align:center;color:var(--mute);margin:14px 0}
+.ok{background:var(--card);border-radius:18px;padding:30px 20px;text-align:center}
+.ok h2{font:400 34px Anton,Impact,sans-serif;margin:0 0 8px}
+.res .row{margin:10px 0}
+.res .lab{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.res .bar{height:12px;background:#ffffff14;border-radius:99px;overflow:hidden;margin-top:4px}
+.res .bar i{display:block;height:100%;background:var(--mute);border-radius:99px}
+.res .win .bar i{background:var(--gold)}.res .win .lab{font-weight:800;color:var(--gold)}
+.total{text-align:center;font-weight:800;font-size:20px;margin:0 0 18px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.res .bar i{transition:width .6s}}
+</style>
+</head>
+<body>
+<header><h1>Melhores do Ano 2026</h1><p>A premiação oficial do GRUPO ✊🏿. Vota em todas, sem dó e sem amizade.</p></header>
+<nav><a href="#votar" id="t-votar">Votar</a><a href="#resultados" id="t-res">Resultados</a></nav>
+<main>
+<section id="votar">
+  <form id="f">
+    <div class="q"><h2>Quem é você?<small>Um voto por pessoa. Se votar de novo, vale o último.</small></h2>
+      <select id="quem" required><option value="">Escolhe seu nome</option></select></div>
+    <div id="qs"></div>
+    <button id="enviar">Enviar meus votos</button>
+    <p class="msg" id="aviso" role="status"></p>
+  </form>
+  <div class="ok" id="feito" hidden><h2>Voto computado!</h2><p>Agora é esperar a apuração na fraternização.</p><button id="ver">Ver resultados</button></div>
+</section>
+<section id="resultados" class="res" hidden>
+  <p class="total" id="total">Carregando votos…</p>
+  <div id="rs"></div>
+</section>
+</main>
+<script>
+{
+const TOPICO='https://ntfy.sh/gp-mda26-54cf889dcefd';
+const GENTE=['Ana Lídia','Brenda','Calil','Carlin','Fabrício','Jéssica','João Veloso','Júlia Madri','Júlia Risadinha','Laila','Larinha','Pedrinho','Sofia','Vini Galo','Vini Nunes'];
+const P=[
+['Fiel do ano','quem mais bateu cartão no culto?',[['Calil','cobra presença até na quarta do milagre'],['Laila','voltou do lago e foi direto pro Zion'],['João Veloso','chega cedo e ainda chama a galera'],['Brenda','faz lista até de quem vai pro céu']]],
+['Desaparecido do ano','quem mais sumiu?',[['Pedrinho','só aparece se estiver escalado pra tocar'],['Vini Galo','“não foi por causa do fardo que carrega na pança”'],['João Veloso','#JOAOVOLTAASAIRCOMAGENTE'],['Carlin','montou rolê só dos homens e não chamou ninguém']]],
+['Quem fez o grupo chorar de rir','',[['Calil','petições, retratações e live no BIGO'],['Pedrinho','“só história triste”'],['Vini Galo','a tréplica do caso Pluto'],['Laila','as “Atualizações” do açougue']]],
+['Reviravolta do ano','',[['Jéssica','foi pedida em casamento'],['Larinha','foi pros EUA e o Patick não para de ligar'],['Calil','de pedreiro a couch'],['Vini Galo','aprendeu a fazer ovo'],['Pastor Sênior','foi pra Disney e voltou abraçado com a sogra']]],
+['Frase do ano','',[['“Em terra de saci uma calça dá pra dois”','Calil'],['“Só história triste”','Pedrinho'],['“Até 50 km o anjo te aguarda. Depois, o anjo TE AGUARDA”','Calil'],['“Aqui está, Calil. Gostaria de deixar mais curto?”','o ChatGPT'],['“Isso aqui é Egito”','Vini Galo']]],
+['Momento do ano','',[['TDL no lago',''],['Racha da Copa','Juba House ou hambúrguer no Carlin'],['A petição do Pluto',''],['Formatura do Calil','com a TDL gritando “mito”'],['Calil virando streamer no BIGO','']]],
+['Perrengue do ano','',[['Pedrinho','“é suave” e caiu de moto em Minas'],['Vini Galo','quebrou o braço'],['Júlia Risadinha','torceu o pé no pula-pula'],['Laila e João','o Uber que dirigia mal e ainda pregava'],['O Pluto','sequestrado em Porto Seguro']]],
+['Trabalhador do ano','',[['Laila','Clash of Clans no expediente'],['Júlia Risadinha','temporada no açougue, ganhou até chocolate de cliente'],['Carlin','cobra atraso pelo grupo'],['Calil','live na obra'],['Ana Lídia','subiu de cargo nos EUA']]],
+['Rei do áudio','contagem real do grupo',[['Pedrinho','75 áudios'],['Vini Galo','45 áudios'],['Calil','41 áudios'],['João Veloso','18 áudios']]],
+['Rei ou rainha da figurinha','contagem real',[['Calil','240 figurinhas'],['Laila','79 figurinhas'],['Vini Galo','48 figurinhas'],['Brenda','40 figurinhas']]],
+['Fantasma do grupo','só aparece no parabéns',[['Júlia Madri','89 mensagens no ano'],['Vini Nunes','99 mensagens'],['Sofia','107 mensagens'],['Ana Lídia','124 mensagens']]],
+['Promotor de rolê do ano','',[['Calil','sorvete da praça e casa do Wandeco'],['Laila','lago, boliche e strogonoff'],['Juba','jogo da Copa com presença obrigatória'],['Brenda','kart e espaço de eventos'],['Ana Lídia','criou o grupo e organiza o lago']]],
+['Apelão do ano','',[['Carlin','as cenas lamentáveis do último Imaginação'],['Calil','contrapetição sem ninguém perguntar'],['Pedrinho','“faz eu xingar não”'],['Laila','“se lascar”']]],
+['Casal do ano','',[['Carlin e Jessy',''],['Calil e Brenda',''],['Pastor Sênior e Samira',''],['Vini Galo e Júlia','']]],
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('quem').insertAdjacentHTML('beforeend',GENTE.map(g=>`<option>${g}</option>`).join(''));
+$('qs').innerHTML=P.map(([t,s,ops],q)=>`<fieldset class="q" style="border:0"><h2>${q+1}. ${t}${s?`<small>${s}</small>`:''}</h2>${ops.map(([a,b],o)=>`<label class="op"><input type="radio" name="q${q}" value="${o}" id="q${q}o${o}" required><span><b>${a}</b>${b?`<span>${b}</span>`:''}</span></label>`).join('')}</fieldset>`).join('');
+
+function aba(){
+  const r=location.hash==='#resultados';
+  $('votar').hidden=r;$('resultados').hidden=!r;
+  $('t-votar').classList.toggle('on',!r);$('t-res').classList.toggle('on',r);
+  if(r)carregar();
+}
+addEventListener('hashchange',aba);
+try{if(localStorage.mda26){$('f').hidden=true;$('feito').hidden=false}}catch(e){}
+$('ver').onclick=()=>{location.hash='resultados'};
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=P.map((_,q)=>+new FormData($('f')).get('q'+q));
+  const n=$('quem').value;
+  if(!GENTE.includes(n)||v.some(x=>!(x>=0)))return;
+  $('enviar').disabled=true;$('aviso').textContent='Enviando…';
+  try{
+    const r=await fetch(TOPICO,{method:'POST',body:JSON.stringify({n,v})});
+    if(!r.ok)throw new Error(r.status);
+    try{localStorage.mda26='1'}catch(e){}
+    $('f').reset();$('f').hidden=true;$('feito').hidden=false;$('aviso').textContent='';
+    scrollTo(0,0);
+  }catch(err){$('aviso').textContent='Não foi. Confere a internet e tenta de novo.'}
+  $('enviar').disabled=false;
+});
+
+async function carregar(){
+  try{
+    const txt=await (await fetch(TOPICO+'/json?poll=1&since=all')).text();
+    const votos={};
+    for(const l of txt.split('\n')){
+      if(!l)continue;
+      try{const m=JSON.parse(l);if(m.event!=='message')continue;const d=JSON.parse(m.message);
+        if(GENTE.includes(d.n)&&Array.isArray(d.v)&&d.v.length===P.length)votos[d.n]=d.v}catch(e){}
+    }
+    const lista=Object.values(votos),n=lista.length;
+    $('total').textContent=n?`${n} ${n>1?'pessoas votaram':'pessoa votou'}: ${Object.keys(votos).sort().join(', ')}`:'Ninguém votou ainda.';
+    $('rs').innerHTML=P.map(([t,,ops],q)=>{
+      const c=ops.map((_,o)=>lista.filter(v=>v[q]===o).length),max=Math.max(...c);
+      return `<div class="q"><h2>${q+1}. ${t}</h2>${ops.map(([a],o)=>`<div class="row${max&&c[o]===max?' win':''}"><div class="lab"><span>${max&&c[o]===max?'🏆 ':''}${esc(a)}</span><span>${c[o]} ${c[o]===1?'voto':'votos'}</span></div><div class="bar"><i style="width:${n?c[o]/n*100:0}%"></i></div></div>`).join('')}</div>`;
+    }).join('');
+  }catch(e){$('total').textContent='Não consegui carregar os votos. Recarrega a página.'}
+}
+aba();
+}
+</script>
+</body>
+</html>
